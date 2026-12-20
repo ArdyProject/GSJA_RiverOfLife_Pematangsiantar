@@ -1,13 +1,14 @@
-html{scroll-behavior:smooth;scroll-padding-top:4rem}
-html,body{overflow-x:hidden}
-body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#hdr.hs{background:rgba(11,27,58,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-.hero-grad{background:linear-gradient(120deg,#071127,#0e3a66,#071127,#0b4f6c);background-size:300% 300%;animation:gm 16s ease infinite}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;overflow-x:hidden;max-width:100%}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%;position:relative}
+main,section,footer{overflow-x:clip;max-width:100%}
+.font-head{letter-spacing:-.015em}
+#hdr.hs{background:rgba(6,36,42,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hero-grad{background:linear-gradient(120deg,#06242a,#0b4a52,#06242a,#0a5560);background-size:300% 300%;animation:gm 16s ease infinite}
 @keyframes gm{50%{background-position:100% 50%}}
 .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s}
 .slide.on{opacity:1;animation:kb 14s ease-out forwards}
 @keyframes kb{to{transform:scale(1.1)}}
-.marquee{display:inline-flex;white-space:nowrap;animation:mq 35s linear infinite}
+.marquee{display:inline-flex;white-space:nowrap;animation:mq 35s linear infinite;will-change:transform}
 @keyframes mq{to{transform:translateX(-50%)}}
 .bar{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:.3s;margin:2.5px 0}
 #burger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -18,4 +19,10 @@ body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased
 #menu.open .mi{opacity:1;transform:none}
 .pulse-dot{animation:pd 1.2s infinite}@keyframes pd{50%{opacity:.3}}
 .sec{padding:4rem 0}@media(min-width:768px){.sec{padding:6rem 0}}
-.ph{transition:transform .6s}.grp:hover .ph{transform:scale(1.06)}
+.ph{transition:transform .6s}.grp:hover .ph{transform:scale(1.05)}
+/* Skeleton shimmer */
+.sk,.skd{position:relative;overflow:hidden;background-color:#e5e9ec}
+.sk{background-image:linear-gradient(90deg,#e5e9ec 0%,#f4f6f7 40%,#e5e9ec 80%);background-size:300% 100%;animation:shimmer 1.5s linear infinite}
+.skd{background-color:rgba(255,255,255,.08);background-image:linear-gradient(90deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.18) 40%,rgba(255,255,255,.06) 80%);background-size:300% 100%;animation:shimmer 1.5s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.sk,.skd,.marquee,.hero-grad,.slide.on{animation:none}}

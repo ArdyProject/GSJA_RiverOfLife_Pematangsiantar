@@ -1,1 +1,1 @@
-tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0b1b3a',700:'#12284f',900:'#071127'},gold:{DEFAULT:'#c9a227',light:'#e4c55b'}},fontFamily:{sans:['Inter','system-ui','sans-serif'],serif:['Playfair Display','serif']}}}};
+tailwind.config={theme:{extend:{colors:{brand:{DEFAULT:'#0f4c55',700:'#0b3a42',900:'#06242a'},accent:{DEFAULT:'#0d7f82',light:'#7fd6d0'}},fontFamily:{sans:['Inter','system-ui','sans-serif'],head:['Plus Jakarta Sans','Inter','sans-serif']}}}};
