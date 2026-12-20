@@ -3,35 +3,43 @@
   "subjudul": "Mari beribadah bersama kami.",
   "ibadah": [
     {
-      "nama": "Ibadah Raya",
+      "nama": "Ibadah Raya Sesi 1",
       "hari": 0,
-      "jam": "09:00",
+      "jam": "08:30",
       "durasi": 120,
-      "lokasi": "Gedung Gereja Utama",
-      "keterangan": "Ibadah umum seluruh jemaat"
+      "lokasi": "Gedung Gereja GSJA ROL",
+      "keterangan": "Ibadah raya umum sesi pertama seluruh jemaat diundang dan terbuka untuk simpatisan"
+    },
+    {
+      "nama": "Ibadah Raya Sesi 2",
+      "hari": 0,
+      "jam": "10:45",
+      "durasi": 120,
+      "lokasi": "Gedung Gereja GSJA ROL",
+      "keterangan": "Ibadah raya umum sesi ke-2 seluruh jemaat diundang dan terbuka untuk simpatisan"
     },
     {
       "nama": "Sekolah Minggu",
       "hari": 0,
-      "jam": "09:00",
-      "durasi": 90,
-      "lokasi": "Ruang Anak",
-      "keterangan": "Untuk anak usia 3-12 tahun"
+      "jam": "08:30",
+      "durasi": 110,
+      "lokasi": "GSM (Gedung Sekolah Minggu)",
+      "keterangan": "Ibadah Sekolah Minggu"
     },
     {
-      "nama": "Ibadah Doa",
-      "hari": 3,
+      "nama": "Ibadah Doa + Persiapan pelayanan P & W minggu",
+      "hari": 5,
       "jam": "18:30",
-      "durasi": 90,
+      "durasi": 150,
       "lokasi": "Gedung Gereja Utama",
-      "keterangan": "Persekutuan doa tengah minggu"
+      "keterangan": "Mengangkat topik-topik doa syafaat"
     },
     {
       "nama": "Ibadah Kaum Muda",
       "hari": 6,
-      "jam": "18:00",
+      "jam": "19:00",
       "durasi": 120,
-      "lokasi": "Aula Gereja",
+      "lokasi": "Gedung Gereja GSJA ROL",
       "keterangan": "Youth Night"
     }
   ],

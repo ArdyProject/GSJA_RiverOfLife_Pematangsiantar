@@ -1,8 +1,8 @@
 {
-  "judul": "Hubungi Kami",
+  "judul": "Hubungi Gembala Sidang",
   "subjudul": "Tulis pesan Anda, lalu kirim langsung melalui WhatsApp.",
   "kontak": [
-    {"label": "WhatsApp Gembala / Sekretariat", "nomor": "6281200000001"},
-    {"label": "WhatsApp Pelayanan Jemaat", "nomor": "6281200000002"}
+    {"label": "WhatsApp Gembala", "nomor": "62"},
+    {"label": "WhatsApp Multimedia", "nomor": "6283146557755"}
   ]
 }
