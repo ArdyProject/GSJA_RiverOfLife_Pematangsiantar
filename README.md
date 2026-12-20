@@ -25,3 +25,5 @@ Aktifkan GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
 - Tombol unduh tersedia pada foto galeri, warta, dan tampilan foto.
 - Animasi scroll mencakup transisi section bergaya lembaran kertas serta kartu statistik yang muncul bertahap.
 - Struktur statistik telah menggantikan visual bertema pohon.
+
+https://ardyproject.github.io/GSJA_RiverOfLife_Pematangsiantar/
