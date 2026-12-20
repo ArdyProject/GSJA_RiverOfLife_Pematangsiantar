@@ -1,0 +1,10 @@
+{
+  "judul": "Galeri Gereja",
+  "subjudul": "Sekilas tampilan dan suasana gereja kami.",
+  "items": [
+    {"foto": "images/galeri/galeri1.jpg", "judul": "Gedung Gereja", "deskripsi": "Tampak depan gedung GSJA River of Life yang nyaman dan ramah bagi seluruh keluarga."},
+    {"foto": "images/galeri/galeri2.jpg", "judul": "Ruang Ibadah", "deskripsi": "Ruang ibadah yang luas dengan tata suara dan pencahayaan yang mendukung penyembahan."},
+    {"foto": "images/galeri/galeri3.jpg", "judul": "Ruang Sekolah Minggu", "deskripsi": "Ruang khusus anak-anak untuk belajar firman Tuhan dengan ceria."},
+    {"foto": "images/galeri/galeri4.jpg", "judul": "Aula Gereja", "deskripsi": "Aula serbaguna untuk persekutuan, pelatihan, dan kegiatan jemaat."}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "nama": "GSJA River of Life",
+  "kota": "Pematangsiantar",
+  "tagline": "Gereja Sidang Jemaat Allah",
+  "logo": "images/logo/logo.svg",
+  "menu": [
+    {"label": "Beranda", "href": "index.html#beranda"},
+    {"label": "Warta Jemaat", "href": "index.html#warta"},
+    {"label": "Pendeta", "href": "index.html#pendeta"},
+    {"label": "Jadwal Ibadah", "href": "index.html#jadwal"},
+    {"label": "Galeri", "href": "index.html#galeri"},
+    {"label": "Dokumentasi", "href": "index.html#dokumentasi"},
+    {"label": "Kontak", "href": "index.html#kontak"}
+  ],
+  "footer": {
+    "deskripsi": "Gereja yang mengalirkan kasih dan hidup baru bagi setiap orang di Pematangsiantar.",
+    "alamat": "Jl. Contoh No. 1, Pematangsiantar, Sumatera Utara",
+    "email": "info@example.com",
+    "telepon": "+62 812-0000-0000",
+    "sosial": [
+      {"nama": "Instagram", "url": "https://instagram.com/"},
+      {"nama": "YouTube", "url": "https://youtube.com/"},
+      {"nama": "Facebook", "url": "https://facebook.com/"}
+    ],
+    "copyright": "GSJA River of Life Pematangsiantar. All rights reserved."
+  }
+}

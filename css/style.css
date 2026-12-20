@@ -1,0 +1,17 @@
+html{scroll-behavior:smooth}body{font-family:'Poppins',system-ui,sans-serif}.font-serif{font-family:'Playfair Display',serif}
+#hdr.hs{background:rgba(11,27,58,.55);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.hero-grad{background:linear-gradient(120deg,#0b1b3a,#0e4a7a,#0b1b3a,#0a6a8a);background-size:300% 300%;animation:gm 14s ease infinite}
+@keyframes gm{50%{background-position:100% 50%}}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s}
+.slide.on{opacity:1;animation:kb 12s ease-out forwards}
+@keyframes kb{to{transform:scale(1.12)}}
+.marquee{display:inline-flex;white-space:nowrap;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bar{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s;margin:2.5px 0}
+#burger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger.open .bar:nth-child(2){opacity:0}
+#burger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menu{opacity:0;visibility:hidden;transition:.4s}#menu.open{opacity:1;visibility:visible}
+.mi{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+#menu.open .mi{opacity:1;transform:none}
+.pulse-dot{animation:pd 1.2s infinite}@keyframes pd{50%{opacity:.3}}

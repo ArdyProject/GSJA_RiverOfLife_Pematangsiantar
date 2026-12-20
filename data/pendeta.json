@@ -1,0 +1,16 @@
+{
+  "judul": "Gembala Sidang",
+  "subjudul": "Melayani dengan kasih dan setia menggembalakan jemaat.",
+  "nama": "Pdt. Nama Pendeta",
+  "jabatan": "Gembala Sidang GSJA River of Life",
+  "foto": "images/pendeta/pendeta.jpg",
+  "sambutan": "Shalom, selamat datang di keluarga besar GSJA River of Life. Kami rindu menjadi gereja yang menjadi berkat bagi kota ini.",
+  "judul_pohon": "Pohon Pelayanan & Jemaat",
+  "statistik": [
+    {"label": "Penatua", "jumlah": 5, "ikon": "🕊️"},
+    {"label": "Pelayan", "jumlah": 30, "ikon": "🙌"},
+    {"label": "Jemaat Orang Tua", "jumlah": 80, "ikon": "👨‍👩‍👧"},
+    {"label": "Kaum Muda", "jumlah": 60, "ikon": "🔥"},
+    {"label": "Anak Sekolah Minggu", "jumlah": 45, "ikon": "🧒"}
+  ]
+}

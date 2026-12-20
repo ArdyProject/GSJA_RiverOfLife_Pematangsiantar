@@ -1,0 +1,10 @@
+{
+  "judul": "Jadwal Ibadah",
+  "subjudul": "Mari beribadah bersama kami. (hari: 0=Minggu, 1=Senin, ... 6=Sabtu; durasi dalam menit)",
+  "ibadah": [
+    {"nama": "Ibadah Raya", "hari": 0, "jam": "09:00", "durasi": 120, "lokasi": "Gedung Gereja Utama", "keterangan": "Ibadah umum seluruh jemaat"},
+    {"nama": "Sekolah Minggu", "hari": 0, "jam": "09:00", "durasi": 90, "lokasi": "Ruang Anak", "keterangan": "Untuk anak usia 3-12 tahun"},
+    {"nama": "Ibadah Doa", "hari": 3, "jam": "18:30", "durasi": 90, "lokasi": "Gedung Gereja Utama", "keterangan": "Persekutuan doa tengah minggu"},
+    {"nama": "Ibadah Kaum Muda", "hari": 6, "jam": "18:00", "durasi": 120, "lokasi": "Aula Gereja", "keterangan": "Youth Night"}
+  ]
+}

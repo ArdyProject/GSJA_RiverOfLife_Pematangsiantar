@@ -1,0 +1,12 @@
+{
+  "judul": "GSJA RIVER OF LIFE",
+  "subjudul": "Pematangsiantar — Mengalirkan Kehidupan",
+  "logo": "images/logo/logo.svg",
+  "pendeta": {"nama": "Pdt. Nama Pendeta", "jabatan": "Gembala Sidang", "foto": "images/pendeta/pendeta.jpg"},
+  "background": ["images/hero/hero1.jpg", "images/hero/hero2.jpg", "images/hero/hero3.jpg"],
+  "marquee": [
+    "Selamat datang di GSJA River of Life Pematangsiantar",
+    "Ibadah Raya setiap Minggu pukul 09.00 WIB",
+    "Mari bertumbuh bersama dalam kasih Kristus"
+  ]
+}
