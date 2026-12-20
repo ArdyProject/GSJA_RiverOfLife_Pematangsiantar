@@ -9,7 +9,7 @@ const head=(e,t,s,dark)=>`<div class="text-center mb-10 md:mb-14" data-aos="fade
 const btn='inline-flex items-center justify-center px-7 py-3 rounded-lg bg-brand text-white text-sm font-medium tracking-wide hover:bg-accent hover:text-white transition';
 
 function lb(f,t,d){let o=$('#lb');if(!o){o=document.createElement('div');o.id='lb';o.className='fixed inset-0 z-[60] hidden items-center justify-center bg-brand-900/85 backdrop-blur-sm p-4';o.onclick=e=>{if(e.target===o||e.target.dataset.x)o.classList.replace('flex','hidden')};document.body.append(o)}
-o.innerHTML=`<div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl overflow-hidden shadow-2xl">${IMG(f,'w-full max-h-[60vh] object-contain bg-brand-900')}<div class="p-5"><h3 class="font-head text-lg font-bold text-brand">${t||''}</h3><p class="text-sm text-slate-600 mt-1">${d||''}</p><button data-x="1" class="mt-4 px-5 py-2 rounded-full bg-brand text-white text-sm">Tutup</button></div></div>`;o.classList.replace('hidden','flex')}
+o.innerHTML=`<div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl overflow-hidden shadow-2xl">${IMG(f,'w-full max-h-[60vh] object-contain bg-brand-900')}<div class="p-5"><h3 class="font-head text-lg font-bold text-brand">${t||''}</h3><p class="text-sm text-slate-600 mt-1">${d||''}</p><div class="flex flex-wrap gap-2 mt-4"><a href="${f}" download class="inline-flex px-5 py-2 rounded-full bg-accent text-white text-sm font-semibold">Unduh gambar</a><button data-x="1" class="px-5 py-2 rounded-full bg-brand text-white text-sm">Tutup</button></div></div></div>`;o.classList.replace('hidden','flex')}
 
 function layout(s){
  $('#nav').innerHTML=`<header id="hdr" class="fixed top-0 inset-x-0 z-50 transition-all duration-300"><div class="${wrap} h-16 flex items-center justify-between"><a href="index.html" class="flex items-center gap-3 text-white min-w-0">${IMG(s.logo,'h-9 w-9 shrink-0 rounded-full object-contain')}<span class="font-head font-bold tracking-wide text-sm sm:text-base truncate">${s.nama}</span></a><button id="burger" aria-label="Menu" class="relative z-50 shrink-0 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex flex-col items-center justify-center"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button></div></header>
@@ -26,7 +26,7 @@ function layout(s){
 function nextService(list,now){let best=null;list.forEach(s=>{const[h,m]=s.jam.split(':');for(let w=0;w<2;w++){const d=new Date(now);d.setDate(d.getDate()+((s.hari-d.getDay()+7)%7)+w*7);d.setHours(+h,+m,0,0);const end=new Date(d.getTime()+s.durasi*60000);if(end>now&&(!best||d<best.start))best={s,start:d,end}}});return best}
 
 function hero(h,j){
- $('#beranda').innerHTML=`<div class="absolute inset-0 overflow-hidden hero-grad">${h.background.map((b,i)=>`<div class="slide ${i?'':'on'}" style="background-image:url('${b}')"></div>`).join('')}</div><div class="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/55 to-brand-900/90"></div>
+ $('#beranda').innerHTML=`<div class="absolute inset-0 overflow-hidden hero-grad">${h.background.map((b,i)=>`<div class="slide ${i?'':'on'}" style="background-image:url('${b}')"></div>`).join('')}</div><div class="absolute inset-0 bg-gradient-to-b from-[#061c20]/75 via-[#061c20]/55 to-[#061c20]/85"></div>
  <div class="relative z-10 pt-16"><div class="border-y border-white/10 bg-black/25 backdrop-blur-sm text-white/90 text-[11px] sm:text-xs tracking-[.15em] uppercase py-2 overflow-hidden"><div class="marquee">${[0,1].map(()=>h.marquee.map(t=>`<span class="mx-8"><span class="text-accent-light">&#9670;</span>&nbsp; ${t}</span>`).join('')).join('')}</div></div></div>
  <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center text-white px-4 py-10 sm:py-14">${IMG(h.logo,'h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-xl','Logo')}
  <h1 class="font-head text-3xl sm:text-5xl lg:text-6xl font-bold mt-5 leading-tight" data-aos="fade-up">${h.judul}</h1><div class="w-14 h-0.5 bg-accent-light mt-4"></div><p class="mt-4 text-sm sm:text-lg text-slate-200 max-w-xl" data-aos="fade-up" data-aos-delay="150">${h.subjudul}</p>
@@ -47,15 +47,19 @@ function warta(w){const a=wartaAktif(w.items);
  $('#warta').innerHTML=`<div class="${wrap}">${head('Informasi',w.judul,w.subjudul)}<div class="max-w-sm mx-auto text-center" data-aos="zoom-in-up"><button id="wf" class="block w-full rounded-xl overflow-hidden shadow-xl ring-1 ring-slate-200 grp"><div class="overflow-hidden aspect-[3/4]">${IMG(a.foto,'ph w-full h-full object-cover','Warta')}</div></button><p class="mt-5 text-xs font-semibold tracking-widest uppercase text-accent">${fmt(a.tanggal)}</p><p class="font-head text-lg font-bold text-brand mt-1">${a.judul}</p><a href="warta.html" class="${btn} mt-5">Riwayat Warta</a></div></div>`;
  $('#wf').onclick=()=>lb(a.foto,a.judul,fmt(a.tanggal))}
 function wartaPage(w){const l=[...w.items].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
- $('#list').innerHTML=l.map((x,i)=>`<button data-i="${i}" class="grp text-left rounded-lg overflow-hidden bg-white shadow-sm ring-1 ring-slate-200 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="${(i%4)*80}"><div class="overflow-hidden aspect-[3/4]">${IMG(x.foto,'ph w-full h-full object-cover')}</div><div class="p-2 sm:p-3"><p class="text-[10px] sm:text-xs text-accent font-semibold">${fmt(x.tanggal)}</p><p class="text-[11px] sm:text-sm font-semibold text-brand leading-snug">${x.judul}</p></div></button>`).join('');
+ $('#list').innerHTML=l.map((x,i)=>`<article class="rounded-lg overflow-hidden bg-white shadow-sm ring-1 ring-slate-200 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="${(i%4)*80}"><button data-i="${i}" class="grp block w-full text-left"><div class="overflow-hidden aspect-[3/4]">${IMG(x.foto,'ph w-full h-full object-cover')}</div><div class="p-2 sm:p-3"><p class="text-[10px] sm:text-xs text-accent font-semibold">${fmt(x.tanggal)}</p><p class="text-[11px] sm:text-sm font-semibold text-brand leading-snug">${x.judul}</p></div></button><a href="${x.foto}" download class="block text-center border-t border-slate-100 py-2 text-xs font-semibold text-accent hover:bg-slate-50">Unduh gambar</a></article>`).join('');
  $$('#list button').forEach(b=>b.onclick=()=>{const x=l[b.dataset.i];lb(x.foto,x.judul,fmt(x.tanggal))})}
 
 function pendeta(p){
- const tree=p.statistik.map((s,i)=>`<div class="relative md:grid md:grid-cols-2 md:gap-12 mb-6" data-aos="${i%2?'fade-left':'fade-right'}"><span class="absolute left-4 md:left-1/2 top-7 -translate-x-1/2 h-3.5 w-3.5 rounded-full bg-accent ring-4 ring-stone-50 z-10"></span><div class="pl-11 md:pl-0 ${i%2?'md:col-start-2':'md:text-right'}"><div class="inline-flex items-center gap-4 bg-white rounded-xl ring-1 ring-slate-200 shadow-sm px-5 py-4 ${i%2?'':'md:flex-row-reverse'}"><span class="text-2xl">${s.ikon||''}</span><div class="${i%2?'':'md:text-right'}"><div class="text-3xl font-bold text-brand leading-none count" data-to="${s.jumlah}">0</div><div class="text-xs text-stone-500 mt-1 uppercase tracking-wide">${s.label}</div></div></div></div></div>`).join('');
- $('#pendeta').innerHTML=`<div class="${wrap}">${head('Gembala',p.judul,p.subjudul)}<div class="grid md:grid-cols-5 gap-8 md:gap-12 items-center max-w-4xl mx-auto"><div class="md:col-span-2" data-aos="fade-right">${IMG(p.foto,'w-full max-w-[260px] md:max-w-none mx-auto rounded-2xl shadow-xl aspect-[4/5] object-cover')}</div><div class="md:col-span-3 text-center md:text-left" data-aos="fade-left"><h3 class="font-head text-2xl sm:text-3xl font-bold text-brand">${p.nama}</h3><p class="text-accent font-medium text-sm tracking-wide mb-4">${p.jabatan}</p><p class="text-slate-600 leading-relaxed md:border-l-2 md:border-accent md:pl-5">${p.sambutan}</p></div></div>
- <div class="mt-16 md:mt-24"><div class="text-center mb-8" data-aos="fade-up"><div class="text-4xl">🌳</div><h3 class="font-head text-xl sm:text-2xl font-bold text-brand mt-2">${p.judul_pohon}</h3></div><div class="relative max-w-3xl mx-auto"><div class="absolute left-4 md:left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent to-slate-300"></div>${tree}</div></div></div>`;
+ const stats=p.statistik.map((x,i)=>`<article class="stat-card rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 flex items-center gap-4" style="--n:${i}">
+ <img src="images/placeholder.svg" alt="Ilustrasi ${x.label}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+ <div><p class="text-3xl font-bold text-brand count" data-to="${x.jumlah}">0</p><p class="text-xs sm:text-sm text-slate-600 font-semibold uppercase tracking-wide mt-1">${x.label}</p></div></article>`).join('');
+ $('#pendeta').innerHTML=`<div class="${wrap}">${head('Gembala',p.judul,p.subjudul)}<div class="grid md:grid-cols-5 gap-8 md:gap-12 items-center max-w-4xl mx-auto"><div class="md:col-span-2" data-aos="fade-right">${IMG(p.foto,'w-full max-w-[260px] md:max-w-none mx-auto rounded-2xl shadow-xl aspect-[4/5] object-cover')}</div><div class="md:col-span-3 text-center md:text-left"><h3 class="font-head text-2xl sm:text-3xl font-bold text-brand">${p.nama}</h3><p class="text-accent font-medium text-sm tracking-wide mb-4">${p.jabatan}</p><p class="text-slate-700 leading-relaxed md:border-l-2 md:border-accent md:pl-5">${p.sambutan}</p></div></div>
+ <div class="mt-16 md:mt-24"><div class="text-center mb-8" data-aos="fade-up"><p class="text-xs font-bold tracking-[.2em] uppercase text-accent">Bertumbuh bersama</p><h3 class="font-head text-xl sm:text-2xl font-bold text-brand mt-2">${p.judul_pohon}</h3><p class="text-sm text-slate-600 mt-2">Gambaran komunitas dan pelayanan yang saling melengkapi.</p></div>
+ <div class="stat-sequence max-w-4xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${stats}</div></div></div>`;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to;let c=0;const st=Math.max(1,Math.ceil(to/60));const t=setInterval(()=>{c=Math.min(to,c+st);el.textContent=c;if(c>=to)clearInterval(t)},25)}),{threshold:.6});
- $$('.count').forEach(c=>io.observe(c))}
+ $$('.count').forEach(c=>io.observe(c))
+}
 
 function jadwal(j){$('#jadwal').innerHTML=`<div class="${wrap}">${head('Ibadah',j.judul,j.subjudul,true)}<div class="grid sm:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">${j.ibadah.map((x,i)=>`<div class="rounded-xl bg-white/5 border border-white/10 p-5 flex gap-4 items-center hover:bg-white/10 hover:border-accent/60 transition" data-aos="${['fade-up-right','fade-up-left'][i%2]}" data-aos-delay="${i*70}"><div class="shrink-0 w-20 text-center rounded-lg bg-accent text-white py-2.5"><div class="text-[10px] font-bold uppercase tracking-wider">${HARI[x.hari]}</div><div class="text-xl font-bold leading-tight">${x.jam}</div></div><div class="min-w-0 text-white"><h3 class="font-head text-lg font-bold">${x.nama}</h3><p class="text-sm text-accent-light">${x.lokasi}</p><p class="text-xs text-slate-400 mt-0.5">${x.keterangan||''}</p></div></div>`).join('')}</div></div>`}
 
@@ -74,9 +78,33 @@ function dok(d){const per=16,pg=[];for(let i=0;i<d.items.length;i+=per)pg.push(d
 function kontak(k){$('#kontak').innerHTML=`<div class="${wrap} max-w-xl">${head('Kontak',k.judul,k.subjudul)}<div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-lg p-5 sm:p-8" data-aos="fade-up"><label class="text-sm font-medium text-brand">Nama</label><input id="kn" class="w-full mt-1.5 mb-4 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Nama lengkap"><label class="text-sm font-medium text-brand">Pesan</label><textarea id="kp" rows="4" class="w-full mt-1.5 mb-5 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Tulis pesan Anda..."></textarea><div class="grid sm:grid-cols-2 gap-3">${k.kontak.map((c,i)=>`<button data-i="${i}" class="wa rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-3 px-4 transition">${c.label}</button>`).join('')}</div></div></div>`;
  $$('.wa').forEach(b=>b.onclick=()=>{const n=$('#kn').value.trim(),p=$('#kp').value.trim();if(!n||!p){alert('Mohon isi nama dan pesan.');return}const c=k.kontak[b.dataset.i];open(`https://wa.me/${c.nomor}?text=${encodeURIComponent(`Shalom, saya ${n}.\n\n${p}`)}`,'_blank')})}
 
+async function dailyVerse(){
+ const el=$('#daily-verse');if(!el)return;
+ const key='gsja_daily_verse_'+new Date().toLocaleDateString('en-CA');
+ $('#daily-date').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ try{
+  let v=null;try{v=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+  if(!v){
+   const r=await fetch('https://bible-api.com/?random=verse',{cache:'no-store'});
+   if(!r.ok)throw new Error('API tidak tersedia');
+   const j=await r.json();
+   v={text:(j.text||'').trim(),reference:j.reference||''};
+   if(!v.text)throw new Error('Respons ayat kosong');
+   localStorage.setItem(key,JSON.stringify(v));
+  }
+  el.textContent='“'+v.text+'”';$('#daily-reference').textContent=v.reference||'Alkitab';$('#daily-note').textContent='Ayat harian dari Bible API · disimpan untuk hari ini.';
+ }catch(e){
+  el.textContent='Firman Tuhan adalah pelita bagi kakiku dan terang bagi jalanku.';$('#daily-reference').textContent='Mazmur 119:105';$('#daily-note').textContent='API ayat sedang tidak tersedia. Menampilkan ayat cadangan.';
+ }
+}
 (async()=>{const s=await J('site');layout(s);const p=document.body.dataset.page;
- if(p==='home'){const[h,j,w,pd,g,d,k]=await Promise.all(['hero','jadwal','warta','pendeta','galeri','dokumentasi','kontak'].map(J));hero(h,j);warta(w);pendeta(pd);jadwal(j);galeri(g);dok(d);kontak(k)}
+ if(p==='home'){const[h,j,w,pd,g,d,k]=await Promise.all(['hero','jadwal','warta','pendeta','galeri','dokumentasi','kontak'].map(J));hero(h,j);dailyVerse();warta(w);pendeta(pd);jadwal(j);galeri(g);dok(d);kontak(k)}
  if(p==='galeri'){const g=await J('galeri');$('#list').innerHTML=gridG(g.items);bindG(g.items);$('#ptitle').textContent=g.judul}
  if(p==='warta'){wartaPage(await J('warta'))}
  AOS.init({duration:700,once:true,offset:60,easing:'ease-out-cubic'});
+ $$('.sec').forEach(x=>x.classList.add('paper-section'));
+ const paperIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.08});
+ $$('.paper-section').forEach(x=>paperIO.observe(x));
+ const statIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-current',e.isIntersecting)),{threshold:.65});
+ $$('.stat-card').forEach(x=>statIO.observe(x));
 })();

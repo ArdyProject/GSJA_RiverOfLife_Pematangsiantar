@@ -16,3 +16,12 @@ Website gereja (HTML + Tailwind CDN + JavaScript). Semua konten diedit lewat fil
 Jika foto belum ada, website otomatis menampilkan `images/placeholder.svg`.
 Gunakan JPG/PNG/WebP (HEIC tidak tampil di sebagian besar browser).
 Aktifkan GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
+
+
+## Pembaruan tampilan
+- Hero menggunakan foto latar dengan overlay gelap agar judul tetap terbaca.
+- Ayat harian mengambil ayat acak dari Bible API publik dan menyimpannya per tanggal di browser.
+- Jika API tidak tersedia, situs menampilkan ayat cadangan.
+- Tombol unduh tersedia pada foto galeri, warta, dan tampilan foto.
+- Animasi scroll mencakup transisi section bergaya lembaran kertas serta kartu statistik yang muncul bertahap.
+- Struktur statistik telah menggantikan visual bertema pohon.
