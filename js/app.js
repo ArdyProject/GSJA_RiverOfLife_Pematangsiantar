@@ -51,12 +51,12 @@ function wartaPage(w){const l=[...w.items].sort((a,b)=>b.tanggal.localeCompare(a
  $$('#list button').forEach(b=>b.onclick=()=>{const x=l[b.dataset.i];lb(x.foto,x.judul,fmt(x.tanggal))})}
 
 function pendeta(p){
- const stats=p.statistik.map((x,i)=>`<article class="stat-card rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 flex items-center gap-4" style="--n:${i}">
- <img src="images/placeholder.svg" alt="Ilustrasi ${x.label}" class="w-16 h-16 rounded-xl object-cover shrink-0">
- <div><p class="text-3xl font-bold text-brand count" data-to="${x.jumlah}">0</p><p class="text-xs sm:text-sm text-slate-600 font-semibold uppercase tracking-wide mt-1">${x.label}</p></div></article>`).join('');
+ const stats=p.statistik.map((x,i)=>`<article class="stat-card aspect-[8/3] rounded-xl bg-white border border-slate-200 shadow-sm px-3 py-3 sm:px-5 sm:py-4 flex items-center gap-3 sm:gap-4" data-aos="fade-up" data-aos-delay="${i*65}">
+ <img src="images/placeholder.svg" alt="Ilustrasi ${x.label}" class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0">
+ <div class="min-w-0"><p class="text-2xl sm:text-3xl font-bold text-brand count" data-to="${x.jumlah}">0</p><p class="text-[10px] sm:text-xs text-slate-600 font-semibold uppercase tracking-wide mt-1 leading-snug">${x.label}</p></div></article>`).join('');
  $('#pendeta').innerHTML=`<div class="${wrap}">${head('Gembala',p.judul,p.subjudul)}<div class="grid md:grid-cols-5 gap-8 md:gap-12 items-center max-w-4xl mx-auto"><div class="md:col-span-2" data-aos="fade-right">${IMG(p.foto,'w-full max-w-[260px] md:max-w-none mx-auto rounded-2xl shadow-xl aspect-[4/5] object-cover')}</div><div class="md:col-span-3 text-center md:text-left"><h3 class="font-head text-2xl sm:text-3xl font-bold text-brand">${p.nama}</h3><p class="text-accent font-medium text-sm tracking-wide mb-4">${p.jabatan}</p><p class="text-slate-700 leading-relaxed md:border-l-2 md:border-accent md:pl-5">${p.sambutan}</p></div></div>
- <div class="mt-16 md:mt-24"><div class="text-center mb-8" data-aos="fade-up"><p class="text-xs font-bold tracking-[.2em] uppercase text-accent">Bertumbuh bersama</p><h3 class="font-head text-xl sm:text-2xl font-bold text-brand mt-2">${p.judul_pohon}</h3><p class="text-sm text-slate-600 mt-2">Gambaran komunitas dan pelayanan yang saling melengkapi.</p></div>
- <div class="stat-sequence max-w-4xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${stats}</div></div></div>`;
+ <div class="mt-16 md:mt-20"><div class="text-center mb-8" data-aos="fade-up"><p class="text-xs font-bold tracking-[.2em] uppercase text-accent">Bertumbuh bersama</p><h3 class="font-head text-xl sm:text-2xl font-bold text-brand mt-2">Pelayanan & Jemaat</h3><p class="text-sm text-slate-600 mt-2">Komunitas yang bertumbuh dan melayani bersama.</p></div>
+ <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">${stats}</div></div></div>`;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to;let c=0;const st=Math.max(1,Math.ceil(to/60));const t=setInterval(()=>{c=Math.min(to,c+st);el.textContent=c;if(c>=to)clearInterval(t)},25)}),{threshold:.6});
  $$('.count').forEach(c=>io.observe(c))
 }

@@ -27,12 +27,7 @@ main,section,footer{overflow-x:clip;max-width:100%}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){.sk,.skd,.marquee,.hero-grad,.slide.on{animation:none}}
 
-/* Scroll storytelling: paper-like section entrance and held sequence */
-.paper-section{opacity:.72;transform:translateY(34px) scale(.985);transform-origin:top center;box-shadow:0 -18px 38px rgba(6,36,42,.035);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.paper-section.is-visible{opacity:1;transform:translateY(0) scale(1)}
-.stat-sequence{display:block;max-width:42rem}
-.stat-card{position:sticky;top:clamp(82px,14vh,132px);min-height:112px;margin-bottom:32vh;transform:translateY(28px);opacity:.45;transition:transform .7s ease,opacity .7s ease,box-shadow .7s ease}
-.stat-card:last-child{margin-bottom:0}
-.stat-card.is-current{transform:translateY(0);opacity:1;box-shadow:0 18px 45px rgba(6,36,42,.13)}
-@media(max-width:640px){.stat-card{top:82px;margin-bottom:28vh;min-height:104px}}
-@media(prefers-reduced-motion:reduce){.paper-section,.stat-card{transition:none;transform:none;opacity:1}}
+/* Kartu pelayanan berbentuk persegi panjang rasio 16:6 (8:3), bukan sticky/tree layout */
+.stat-card{min-width:0;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(6,36,42,.12)}
+@media(prefers-reduced-motion:reduce){.stat-card{transition:none;transform:none}}
