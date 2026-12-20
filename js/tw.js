@@ -1,0 +1,1 @@
+tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0b1b3a',700:'#12284f',900:'#071127'},gold:{DEFAULT:'#c9a227',light:'#e4c55b'}},fontFamily:{sans:['Inter','system-ui','sans-serif'],serif:['Playfair Display','serif']}}}};
