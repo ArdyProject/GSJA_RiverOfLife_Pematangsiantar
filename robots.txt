@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ardyproject.github.io/GSJA_RiverOfLife_Pematangsiantar/sitemap.xml
