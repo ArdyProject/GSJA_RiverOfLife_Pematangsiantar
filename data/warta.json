@@ -2,8 +2,6 @@
   "judul": "Warta Jemaat",
   "subjudul": "Informasi dan pengumuman pelayanan setiap minggu",
   "items": [
-    {"tanggal": "2026-12-13", "judul": "Warta Jemaat 13 Desember 2026", "foto": "images/warta/warta-2026-12-13.jpg"},
-    {"tanggal": "2026-12-20", "judul": "Warta Jemaat 20 Desember 2026", "foto": "images/warta/warta-2026-12-20.jpg"},
-    {"tanggal": "2026-12-27", "judul": "Warta Jemaat 27 Desember 2026", "foto": "images/warta/warta-2026-12-27.jpg"}
+    {"tanggal": "2026-12-20", "judul": "Warta Jemaat 20 Desember 2026", "foto": "images/warta/w20122026.jpg"}
   ]
 }
