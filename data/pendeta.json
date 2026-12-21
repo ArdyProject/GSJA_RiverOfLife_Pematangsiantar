@@ -25,6 +25,10 @@
     {
       "label": "Anak Sekolah Minggu",
       "jumlah": 45
+    },
+    {
+      "label": "Jemaat Simpatisan",
+      "jumlah": 20
     }
   ]
 }

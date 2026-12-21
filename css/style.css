@@ -31,3 +31,18 @@ main,section,footer{overflow-x:clip;max-width:100%}
 .stat-card{min-width:0;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
 .stat-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(6,36,42,.12)}
 @media(prefers-reduced-motion:reduce){.stat-card{transition:none;transform:none}}
+
+/* Efek scroll ala game */
+#xp{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none;background:rgba(255,255,255,.08)}
+#xp i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0d7f82,#7fd6d0);box-shadow:0 0 10px rgba(127,214,208,.7)}
+#rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:45;display:none;flex-direction:column;gap:14px;align-items:flex-end}
+@media(min-width:1024px){#rail{display:flex}}
+#rail a{display:flex;align-items:center;gap:10px;color:#fff}
+#rail a span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(6,36,42,.75);backdrop-filter:blur(8px);opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none;white-space:nowrap}
+#rail a:hover span,#rail a.on span{opacity:1;transform:none}
+#rail a i{display:block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid #0f4c55;box-shadow:0 0 0 1px rgba(255,255,255,.7);transition:.3s}
+#rail a.on i{background:#0d7f82;transform:scale(1.5);box-shadow:0 0 0 2px #fff,0 0 12px rgba(13,127,130,.8)}
+main>section[id]>*:first-child{will-change:transform,opacity}
+#beranda>:first-child,#beranda>:last-child{will-change:transform,opacity}
+.fadein{animation:fi .5s ease-out}@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.fadein{animation:none}#rail a span{transition:none}}

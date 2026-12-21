@@ -10,7 +10,7 @@ Website gereja (HTML + Tailwind CDN + JavaScript). Semua konten diedit lewat fil
 | Pendeta + pohon statistik jemaat | `data/pendeta.json` |
 | Jadwal ibadah (juga dipakai timer hero) | `data/jadwal.json` |
 | Galeri gereja | `data/galeri.json` |
-| Dokumentasi ibadah (grid 4x4) | `data/dokumentasi.json` |
+| Dokumentasi ibadah per tanggal | `data/dokumentasi.json` |
 | Kontak WhatsApp | `data/kontak.json` |
 
 Jika foto belum ada, website otomatis menampilkan `images/placeholder.svg`.
@@ -27,3 +27,8 @@ Aktifkan GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
 - Struktur statistik telah menggantikan visual bertema pohon.
 
 https://ardyproject.github.io/GSJA_RiverOfLife_Pematangsiantar/
+
+## Dokumentasi per tanggal
+Tiap tanggal = satu album di `data/dokumentasi.json` (`album[]`: `tanggal` format YYYY-MM-DD, `judul`, `items[]`).
+Foto disimpan di `images/fotodokumentasi/<YYYY-MM-DD>/`. Jumlah foto bebas (5 foto tampil 5 foto).
+Yang tampil otomatis = album tanggal terbaru (<= hari ini). Jika belum ada album tanggal baru, tampilan tidak berubah. Album lama tetap bisa dibuka lewat tombol tanggal.

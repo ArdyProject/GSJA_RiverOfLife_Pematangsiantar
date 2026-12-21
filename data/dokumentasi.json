@@ -1,86 +1,32 @@
 {
   "judul": "Dokumentasi Ibadah",
-  "subjudul": "Momen kebersamaan jemaat. Ketuk foto untuk melihat deskripsi.",
-  "items": [
+  "subjudul": "Momen kebersamaan jemaat per tanggal ibadah. Ketuk foto untuk memperbesar.",
+  "album": [
     {
-      "foto": "images/fotodokumentasi/dokumentasi1.jpg",
+      "tanggal": "2026-12-20",
       "judul": "Ibadah Raya",
-      "deskripsi": "Deskripsi dokumentasi 1"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi2.jpg",
-      "judul": "Penyembahan",
-      "deskripsi": "Deskripsi dokumentasi 2"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi3.jpg",
-      "judul": "Firman Tuhan",
-      "deskripsi": "Deskripsi dokumentasi 3"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi4.jpg",
-      "judul": "Doa",
-      "deskripsi": "Deskripsi dokumentasi 4"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi5.jpg",
-      "judul": "Sekolah Minggu",
-      "deskripsi": "Deskripsi dokumentasi 5"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi6.jpg",
-      "judul": "Kaum Muda",
-      "deskripsi": "Deskripsi dokumentasi 6"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi7.jpg",
-      "judul": "Paduan Suara",
-      "deskripsi": "Deskripsi dokumentasi 7"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi8.jpg",
-      "judul": "Perjamuan Kudus",
-      "deskripsi": "Deskripsi dokumentasi 8"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi9.jpg",
-      "judul": "Baptisan",
-      "deskripsi": "Deskripsi dokumentasi 9"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi10.jpg",
-      "judul": "Kunjungan",
-      "deskripsi": "Deskripsi dokumentasi 10"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi11.jpg",
-      "judul": "Retreat",
-      "deskripsi": "Deskripsi dokumentasi 11"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi12.jpg",
-      "judul": "Natal",
-      "deskripsi": "Deskripsi dokumentasi 12"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi13.jpg",
-      "judul": "Paskah",
-      "deskripsi": "Deskripsi dokumentasi 13"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi14.jpg",
-      "judul": "Pelayanan Sosial",
-      "deskripsi": "Deskripsi dokumentasi 14"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi15.jpg",
-      "judul": "Persekutuan",
-      "deskripsi": "Deskripsi dokumentasi 15"
-    },
-    {
-      "foto": "images/fotodokumentasi/dokumentasi16.jpg",
-      "judul": "Ibadah Doa",
-      "deskripsi": "Deskripsi dokumentasi 16"
+      "items": [
+        {
+          "foto": "images/fotodokumentasi/2026-12-20/foto1.jpg",
+          "deskripsi": ""
+        },
+        {
+          "foto": "images/fotodokumentasi/2026-12-20/foto2.jpg",
+          "deskripsi": ""
+        },
+        {
+          "foto": "images/fotodokumentasi/2026-12-20/foto3.jpg",
+          "deskripsi": ""
+        },
+        {
+          "foto": "images/fotodokumentasi/2026-12-20/foto4.jpg",
+          "deskripsi": ""
+        },
+        {
+          "foto": "images/fotodokumentasi/2026-12-20/foto5.jpg",
+          "deskripsi": ""
+        }
+      ]
     }
   ]
 }

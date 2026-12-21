@@ -67,13 +67,23 @@ const gridG=items=>`<div class="grid grid-cols-3 gap-1.5 sm:gap-4">${items.map((
 const bindG=items=>$$('[data-g]').forEach(b=>b.onclick=()=>{const g=items[b.dataset.g];lb(g.foto,g.judul,g.deskripsi)});
 function galeri(g){const it=g.items.slice(0,6);$('#galeri').innerHTML=`<div class="${wrap}">${head('Galeri',g.judul,g.subjudul)}${gridG(it)}<div class="text-center mt-10"><a href="galeri.html" class="${btn}">Lihat Semua</a></div></div>`;bindG(it)}
 
-function dok(d){const per=16,pg=[];for(let i=0;i<d.items.length;i+=per)pg.push(d.items.slice(i,i+per));let cur=0;const n=pg.length;
- $('#dokumentasi').innerHTML=`<div class="${wrap}">${head('Dokumentasi',d.judul,d.subjudul)}<div class="max-w-3xl mx-auto" data-aos="zoom-in-up"><div class="overflow-hidden rounded-lg" id="dview"><div id="dtrack" class="flex transition-transform duration-700 ease-out" style="width:${n*100}%">${pg.map(p=>`<div class="grid grid-cols-4 gap-1 sm:gap-2" style="width:${100/n}%">${p.map(it=>`<button data-i="${d.items.indexOf(it)}" class="grp aspect-square overflow-hidden rounded bg-slate-200">${IMG(it.foto,'ph w-full h-full object-cover')}</button>`).join('')}</div>`).join('')}</div></div>
- ${n>1?`<div class="flex items-center justify-center gap-5 mt-6"><button id="dp" aria-label="Sebelumnya" class="h-10 w-10 rounded-full bg-brand text-white hover:bg-accent hover:text-white transition text-xl leading-none">&#8249;</button><div id="dots" class="flex gap-2">${pg.map(()=>`<span class="h-2 rounded-full bg-slate-300 transition-all w-2"></span>`).join('')}</div><button id="dn" aria-label="Berikutnya" class="h-10 w-10 rounded-full bg-brand text-white hover:bg-accent hover:text-white transition text-xl leading-none">&#8250;</button></div>`:''}</div></div>`;
- const go=i=>{cur=(i+n)%n;$('#dtrack').style.transform=`translateX(-${cur*100/n}%)`;$$('#dots span').forEach((s,k)=>{s.classList.toggle('bg-accent',k===cur);s.classList.toggle('w-6',k===cur);s.classList.toggle('w-2',k!==cur)})};go(0);
- if(n>1){$('#dp').onclick=()=>go(cur-1);$('#dn').onclick=()=>go(cur+1)}
- let x0=0;const v=$('#dview');v.ontouchstart=e=>x0=e.touches[0].clientX;v.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))};
- $$('#dtrack button').forEach(b=>b.onclick=()=>{const it=d.items[b.dataset.i];lb(it.foto,it.judul,it.deskripsi)})}
+function dok(d){
+ const today=new Date().toLocaleDateString('en-CA');
+ const al=(d.album||[]).filter(a=>a.items&&a.items.length).sort((x,y)=>y.tanggal.localeCompare(x.tanggal));
+ const box=$('#dokumentasi');
+ if(!al.length){box.innerHTML=`<div class="${wrap}">${head('Dokumentasi',d.judul,d.subjudul)}<p class="text-center text-sm text-slate-500">Belum ada dokumentasi.</p></div>`;return}
+ let cur=Math.max(0,al.findIndex(a=>a.tanggal<=today)),all=false;const MAX=12;
+ const draw=()=>{const a=al[cur],its=all?a.items:a.items.slice(0,MAX);
+  box.innerHTML=`<div class="${wrap}">${head('Dokumentasi',d.judul,d.subjudul)}<div class="max-w-4xl mx-auto">
+  ${al.length>1?`<div class="flex gap-2 overflow-x-auto pb-3 mb-6 md:justify-center" id="dchips">${al.map((x,i)=>`<button data-c="${i}" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${i===cur?'bg-brand text-white border-brand':'bg-white text-brand border-slate-300 hover:border-accent'}">${fmt(x.tanggal)}</button>`).join('')}</div>`:''}
+  <div class="flex items-end justify-between mb-4"><h3 class="font-head text-xl sm:text-2xl font-bold text-brand">${fmt(a.tanggal)}</h3><p class="text-xs sm:text-sm text-slate-500">${a.items.length} foto</p></div>
+  ${a.judul?`<p class="text-sm text-slate-600 -mt-2 mb-4">${a.judul}</p>`:''}
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 fadein" id="dgrid">${its.map((it,i)=>`<button data-i="${i}" class="grp aspect-square overflow-hidden rounded-md sm:rounded-lg bg-slate-200">${IMG(it.foto,'ph w-full h-full object-cover',a.judul||fmt(a.tanggal))}</button>`).join('')}</div>
+  ${!all&&a.items.length>MAX?`<div class="text-center mt-8"><button id="dmore" class="${btn}">Lihat semua ${a.items.length} foto</button></div>`:''}</div></div>`;
+  $$('#dchips button').forEach(b=>b.onclick=()=>{cur=+b.dataset.c;all=false;draw()});
+  const m=$('#dmore');if(m)m.onclick=()=>{all=true;draw()};
+  $$('#dgrid button').forEach(b=>b.onclick=()=>{const it=a.items[b.dataset.i];lb(it.foto,it.judul||a.judul||('Dokumentasi '+fmt(a.tanggal)),it.deskripsi||fmt(a.tanggal))})};
+ draw()}
 
 function kontak(k){$('#kontak').innerHTML=`<div class="${wrap} max-w-xl">${head('Kontak',k.judul,k.subjudul)}<div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-lg p-5 sm:p-8" data-aos="fade-up"><label class="text-sm font-medium text-brand">Nama</label><input id="kn" class="w-full mt-1.5 mb-4 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Nama lengkap"><label class="text-sm font-medium text-brand">Pesan</label><textarea id="kp" rows="4" class="w-full mt-1.5 mb-5 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Tulis pesan Anda..."></textarea><div class="grid sm:grid-cols-2 gap-3">${k.kontak.map((c,i)=>`<button data-i="${i}" class="wa rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-3 px-4 transition">${c.label}</button>`).join('')}</div></div></div>`;
  $$('.wa').forEach(b=>b.onclick=()=>{const n=$('#kn').value.trim(),p=$('#kp').value.trim();if(!n||!p){alert('Mohon isi nama dan pesan.');return}const c=k.kontak[b.dataset.i];open(`https://wa.me/${c.nomor}?text=${encodeURIComponent(`Shalom, saya ${n}.\n\n${p}`)}`,'_blank')})}
@@ -102,9 +112,7 @@ async function dailyVerse(){
  if(p==='galeri'){const g=await J('galeri');$('#list').innerHTML=gridG(g.items);bindG(g.items);$('#ptitle').textContent=g.judul}
  if(p==='warta'){wartaPage(await J('warta'))}
  AOS.init({duration:700,once:true,offset:60,easing:'ease-out-cubic'});
- $$('.sec').forEach(x=>x.classList.add('paper-section'));
- const paperIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.08});
- $$('.paper-section').forEach(x=>paperIO.observe(x));
+ if(window.initScroll)initScroll();
  const statIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-current',e.isIntersecting)),{threshold:.65});
  $$('.stat-card').forEach(x=>statIO.observe(x));
 })();
