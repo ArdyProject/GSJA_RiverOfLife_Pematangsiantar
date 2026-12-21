@@ -79,11 +79,22 @@ function dok(d){
   <div class="flex items-end justify-between mb-4"><h3 class="font-head text-xl sm:text-2xl font-bold text-brand">${fmt(a.tanggal)}</h3><p class="text-xs sm:text-sm text-slate-500">${a.items.length} foto</p></div>
   ${a.judul?`<p class="text-sm text-slate-600 -mt-2 mb-4">${a.judul}</p>`:''}
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 fadein" id="dgrid">${its.map((it,i)=>`<button data-i="${i}" class="grp aspect-square overflow-hidden rounded-md sm:rounded-lg bg-slate-200">${IMG(it.foto,'ph w-full h-full object-cover',a.judul||fmt(a.tanggal))}</button>`).join('')}</div>
-  ${!all&&a.items.length>MAX?`<div class="text-center mt-8"><button id="dmore" class="${btn}">Lihat semua ${a.items.length} foto</button></div>`:''}</div></div>`;
+  <div class="flex flex-wrap justify-center gap-3 mt-8">${!all&&a.items.length>MAX?`<button id="dmore" class="${btn}">Lihat semua ${a.items.length} foto</button>`:''}<a href="dokumentasi.html" class="${btn}">Lihat Semua Album</a></div></div></div>`;
   $$('#dchips button').forEach(b=>b.onclick=()=>{cur=+b.dataset.c;all=false;draw()});
   const m=$('#dmore');if(m)m.onclick=()=>{all=true;draw()};
   $$('#dgrid button').forEach(b=>b.onclick=()=>{const it=a.items[b.dataset.i];lb(it.foto,it.judul||a.judul||('Dokumentasi '+fmt(a.tanggal)),it.deskripsi||fmt(a.tanggal))})};
  draw()}
+
+function dokPage(d){
+ const al=(d.album||[]).filter(a=>a.items&&a.items.length).sort((x,y)=>y.tanggal.localeCompare(x.tanggal));
+ const t=new URLSearchParams(location.search).get('tgl'),a=al.find(x=>x.tanggal===t),L=$('#list');
+ if(a){$('#ptitle').textContent=fmt(a.tanggal);$('#pback').href='dokumentasi.html';$('#pback').innerHTML='&larr; Semua Album';document.title=fmt(a.tanggal)+' | Dokumentasi GSJA River of Life';
+  L.innerHTML=`<p class="text-sm text-slate-500 mb-5">${a.items.length} foto${a.judul?' &bull; '+a.judul:''}</p><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3">${a.items.map((it,i)=>`<button data-i="${i}" class="grp aspect-square overflow-hidden rounded-md sm:rounded-lg bg-slate-200" data-aos="zoom-in" data-aos-delay="${(i%4)*80}">${IMG(it.foto,'ph w-full h-full object-cover',a.judul||'')}</button>`).join('')}</div>`;
+  $$('#list button').forEach(b=>b.onclick=()=>{const it=a.items[b.dataset.i];lb(it.foto,it.judul||a.judul||('Dokumentasi '+fmt(a.tanggal)),it.deskripsi||fmt(a.tanggal))});return}
+ $('#ptitle').textContent='Riwayat '+d.judul;
+ if(!al.length){L.innerHTML='<p class="text-center text-sm text-slate-500">Belum ada dokumentasi.</p>';return}
+ L.innerHTML=`<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">${al.map((x,i)=>`<a href="dokumentasi.html?tgl=${x.tanggal}" class="grp block rounded-xl overflow-hidden bg-white ring-1 ring-slate-200 shadow-sm hover:shadow-xl transition" data-aos="${['fade-up-right','fade-up','fade-up-left'][i%3]}" data-aos-delay="${(i%3)*90}"><div class="relative aspect-[4/3] overflow-hidden">${IMG(x.items[0].foto,'ph absolute inset-0 w-full h-full object-cover',x.judul||'')}<span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-brand-900/80 backdrop-blur text-white text-[10px] sm:text-xs font-semibold">${x.items.length} foto</span></div><div class="p-3 sm:p-4"><p class="font-head text-sm sm:text-base font-bold text-brand">${fmt(x.tanggal)}</p>${x.judul?`<p class="text-xs sm:text-sm text-slate-500 mt-0.5">${x.judul}</p>`:''}</div></a>`).join('')}</div>`;
+}
 
 function kontak(k){$('#kontak').innerHTML=`<div class="${wrap} max-w-xl">${head('Kontak',k.judul,k.subjudul)}<div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-lg p-5 sm:p-8" data-aos="fade-up"><label class="text-sm font-medium text-brand">Nama</label><input id="kn" class="w-full mt-1.5 mb-4 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Nama lengkap"><label class="text-sm font-medium text-brand">Pesan</label><textarea id="kp" rows="4" class="w-full mt-1.5 mb-5 rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Tulis pesan Anda..."></textarea><div class="grid sm:grid-cols-2 gap-3">${k.kontak.map((c,i)=>`<button data-i="${i}" class="wa rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-3 px-4 transition">${c.label}</button>`).join('')}</div></div></div>`;
  $$('.wa').forEach(b=>b.onclick=()=>{const n=$('#kn').value.trim(),p=$('#kp').value.trim();if(!n||!p){alert('Mohon isi nama dan pesan.');return}const c=k.kontak[b.dataset.i];open(`https://wa.me/${c.nomor}?text=${encodeURIComponent(`Shalom, saya ${n}.\n\n${p}`)}`,'_blank')})}
@@ -111,8 +122,8 @@ async function dailyVerse(){
  if(p==='home'){const[h,j,w,pd,g,d,k]=await Promise.all(['hero','jadwal','warta','pendeta','galeri','dokumentasi','kontak'].map(J));hero(h,j);dailyVerse();warta(w);pendeta(pd);jadwal(j);galeri(g);dok(d);kontak(k)}
  if(p==='galeri'){const g=await J('galeri');$('#list').innerHTML=gridG(g.items);bindG(g.items);$('#ptitle').textContent=g.judul}
  if(p==='warta'){wartaPage(await J('warta'))}
- AOS.init({duration:700,once:true,offset:60,easing:'ease-out-cubic'});
- if(window.initScroll)initScroll();
+ if(p==='dokumentasi'){dokPage(await J('dokumentasi'))}
+ if(window.initScroll)initScroll();else AOS.init({duration:700,once:true,offset:60});
  const statIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-current',e.isIntersecting)),{threshold:.65});
  $$('.stat-card').forEach(x=>statIO.observe(x));
 })();
