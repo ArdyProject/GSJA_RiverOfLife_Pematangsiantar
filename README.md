@@ -32,3 +32,7 @@ https://ardyproject.github.io/GSJA_RiverOfLife_Pematangsiantar/
 Tiap tanggal = satu album di `data/dokumentasi.json` (`album[]`: `tanggal` format YYYY-MM-DD, `judul`, `items[]`).
 Foto disimpan di `images/fotodokumentasi/<YYYY-MM-DD>/`. Jumlah foto bebas (5 foto tampil 5 foto).
 Yang tampil otomatis = album tanggal terbaru (<= hari ini). Jika belum ada album tanggal baru, tampilan tidak berubah. Album lama tetap bisa dibuka lewat tombol tanggal.
+
+## Acara spesial
+Edit `data/jadwal.json` bagian `spesial[]` (nama, mulai, selesai, lokasi, keterangan, foto, tampil_mulai).
+Format waktu `YYYY-MM-DDTHH:MM`. Selama ada acara spesial aktif, timer di hero menampilkan acara itu (tampilan emas) dan jadwal rutin disembunyikan dari timer. Setelah selesai, otomatis kembali ke jadwal rutin. Acara juga muncul di section Jadwal. Kosongkan array / hapus objek untuk menonaktifkan.

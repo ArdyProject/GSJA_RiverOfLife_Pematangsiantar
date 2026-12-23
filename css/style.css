@@ -54,3 +54,13 @@ main>section[id]>*:first-child{will-change:transform,opacity}
 @keyframes lv{0%{opacity:0;transform:translate(-50%,-20px) scale(.85)}14%{opacity:1;transform:translate(-50%,0) scale(1.06)}22%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-14px) scale(.95)}}
 .hin{animation:hin .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes hin{from{opacity:0;transform:translateY(40px) scale(.92)}}
+
+/* Acara spesial */
+.sp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#3b2300;background:linear-gradient(90deg,#fcd34d,#f59e0b);box-shadow:0 0 14px rgba(245,158,11,.5)}
+.sp-when{font-size:11px;font-weight:600;color:#fcd34d;border:1px solid rgba(252,211,77,.5);padding:3px 10px;border-radius:999px}
+.sp-card,#timer.tm-sp{position:relative;overflow:hidden;border:1px solid rgba(252,211,77,.6)}
+.sp-card{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(6,36,42,.45) 65%);box-shadow:0 0 0 1px rgba(252,211,77,.12) inset,0 18px 50px -20px rgba(245,158,11,.5)}
+#timer.tm-sp{background:linear-gradient(160deg,rgba(245,158,11,.24),rgba(6,36,42,.6))!important;border-color:rgba(252,211,77,.7)!important;box-shadow:0 0 44px -8px rgba(245,158,11,.6)}
+.sp-card::before,#timer.tm-sp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.sp-card::before,#timer.tm-sp::before{animation:none}}
