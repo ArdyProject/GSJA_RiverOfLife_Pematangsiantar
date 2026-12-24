@@ -62,14 +62,23 @@
   "_catatan": "hari: 0=Minggu, 1=Senin, ... 6=Sabtu; durasi dalam menit",
   "spesial": [
     {
-      "nama": "Ibadah Natal 2026",
-      "mulai": "2026-12-25T10:00",
-      "selesai": "2026-12-25T12:30",
+      "nama": "Ibadah Perayaan Malam Natal 2026",
+      "mulai": "2026-12-24T19:00",
+      "selesai": "2026-12-25T21:30",
       "lokasi": "Gedung Gereja GSJA ROL",
-      "keterangan": "Seluruh jemaat dan simpatisan diundang. Hadir tepat waktu.",
-      "foto": "",
+      "keterangan": "Tema: TERANG DITENGAH KEGELAPAN, YOH 1:5",
+      "foto": "images/24-25.jpg",
       "tampil_mulai": ""
-    }
+    },
+    {
+      "nama": "Acara Perayaan Natal Umum 2026",
+      "mulai": "2026-12-25T10:30",
+      "selesai": "2026-12-25T13:00",
+      "lokasi": "Gedung Gereja GSJA ROL",
+      "keterangan": "Tema: TERANG DITENGAH KEGELAPAN, YOH 1:5",
+      "foto": "images/24-25.jpg",
+      "tampil_mulai": ""
+    }    
   ],
   "_catatan_spesial": "spesial: acara khusus. mulai/selesai format YYYY-MM-DDTHH:MM (waktu setempat). selesai kosong = 3 jam setelah mulai. foto opsional (poster). tampil_mulai opsional: kosong = langsung tampil. Selama ada acara spesial aktif, timer di hero menampilkan acara spesial dan jadwal rutin disembunyikan dari timer; setelah acara selesai otomatis kembali ke jadwal rutin. Hapus objek untuk menghilangkan."
 }
