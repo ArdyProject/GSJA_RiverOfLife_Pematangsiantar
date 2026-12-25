@@ -43,7 +43,6 @@ main,section,footer{overflow-x:clip;max-width:100%}
 #rail a i{display:block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid #0f4c55;box-shadow:0 0 0 1px rgba(255,255,255,.7);transition:.3s}
 #rail a.on i{background:#0d7f82;transform:scale(1.5);box-shadow:0 0 0 2px #fff,0 0 12px rgba(13,127,130,.8)}
 main>section[id]>*:first-child{will-change:transform,opacity}
-#beranda>:first-child,#beranda>:last-child{will-change:transform,opacity}
 .fadein{animation:fi .5s ease-out}@keyframes fi{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.fadein{animation:none}#rail a span{transition:none}}
 #spd{position:fixed;inset:0;width:100%;height:100%;z-index:44;pointer-events:none}

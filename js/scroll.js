@@ -17,7 +17,6 @@ function initScroll(){
  const bar=document.createElement('div');bar.id='xp';bar.innerHTML='<i></i>';document.body.append(bar);
  const fill=bar.firstChild;
  const secs=[...document.querySelectorAll('main > section[id]')];
- const heroBg=hero&&hero.firstElementChild,heroFg=hero&&hero.lastElementChild;
  const lv=secs.filter(s=>s.id!=='beranda').map(s=>({s,w:s.firstElementChild}));
  const par=[...document.querySelectorAll('#pendeta .md\\:col-span-2 img')];
  const names={beranda:'Beranda','ayat-harian':'Ayat Harian',warta:'Warta Jemaat',pendeta:'Gembala',jadwal:'Jadwal Ibadah',galeri:'Galeri',dokumentasi:'Dokumentasi',kontak:'Kontak'};
@@ -43,13 +42,6 @@ function initScroll(){
   vs+=((y-last)-vs)*.22;last=y;
   const sk=clamp(vs*.06,-5,5);
   fill.style.transform=`scaleX(${max>0?clamp(y/max):0})`;
-  if(hero&&y<vh*1.3){
-   const k=clamp(y/vh);
-   heroBg.style.transform=`translate3d(0,${y*.4}px,0) scale(${1+k*.7})`;
-   heroFg.style.transform=`translate3d(0,${y*.1}px,0) scale(${1+k*.55})`;
-   heroFg.style.opacity=clamp(1-k*1.25);
-   heroFg.style.filter=k>.02?`blur(${k*10}px)`:'';
-  }
   lv.forEach(({s,w})=>{
    if(!w)return;const r=s.getBoundingClientRect();
    if(r.bottom<-vh*.3||r.top>vh*1.3)return;
